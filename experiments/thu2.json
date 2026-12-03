@@ -1,0 +1,15 @@
+{
+  "note": "Giảm ảnh mô phỏng xuống 100, lọc bỏ đêm/mưa/sương mù và lặp ảnh thật 3 lần để tránh synthetic lấn át ảnh thật.",
+  "real": 3,
+  "synth": {
+    "count": 100,
+    "night": 0,
+    "rain": 0,
+    "fog": 0
+  },
+  "augment": {},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

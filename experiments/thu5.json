@@ -1,0 +1,29 @@
+{
+  "note": "Kết hợp dữ liệu đã lọc, augmentation đơn giản, mosaic, đổi màu FDA + dán vật thể nhỏ, đồng thời tăng imgsz lên 640, 800 bước và mở khóa backbone (freeze=0) để tối ưu AP50 ảnh thật.",
+  "real": 3,
+  "synth": {
+    "count": 100,
+    "night": 0,
+    "rain": 0,
+    "fog": 0
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.5,
+    "mosaic": 0.8
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "synth",
+    "style": "fda",
+    "paste_car": 2,
+    "paste_person": 2
+  },
+  "iterations": 800,
+  "imgsz": 640,
+  "freeze": 0
+}
