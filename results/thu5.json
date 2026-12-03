@@ -1,0 +1,96 @@
+{
+  "name": "thu5",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Kết hợp dữ liệu đã lọc, augmentation đơn giản, mosaic, đổi màu FDA + dán vật thể nhỏ, đồng thời tăng imgsz lên 640, 800 bước và mở khóa backbone (freeze=0) để tối ưu AP50 ảnh thật.",
+    "real": 3,
+    "synth": {
+      "count": 100,
+      "night": 0,
+      "rain": 0,
+      "fog": 0
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.4,
+      "translate": 0.1,
+      "scale": 0.5,
+      "mosaic": 0.8
+    },
+    "offline": {
+      "copies": 1,
+      "apply_to": "synth",
+      "style": "fda",
+      "paste_car": 2,
+      "paste_person": 2
+    },
+    "iterations": 800,
+    "imgsz": 640,
+    "freeze": 0
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 100,
+    "augmented": 100
+  },
+  "device": "0",
+  "train_seconds": 157,
+  "labels": "0e0ad1be4f66",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 38,
+        "tp": 14,
+        "fp": 4,
+        "ap50": 52.7,
+        "recall": 36.8,
+        "precision": 77.8
+      },
+      "car": {
+        "support": 98,
+        "tp": 64,
+        "fp": 16,
+        "ap50": 73.2,
+        "recall": 65.3,
+        "precision": 80.0
+      },
+      "all": {
+        "support": 136,
+        "tp": 78,
+        "fp": 20,
+        "ap50": 63.0,
+        "recall": 57.4,
+        "precision": 79.6
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 24,
+        "fp": 3,
+        "ap50": 97.8,
+        "recall": 92.3,
+        "precision": 88.9
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 4,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 84.6
+      },
+      "all": {
+        "support": 48,
+        "tp": 46,
+        "fp": 7,
+        "ap50": 98.9,
+        "recall": 95.8,
+        "precision": 86.8
+      }
+    }
+  }
+}
